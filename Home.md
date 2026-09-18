@@ -29,7 +29,6 @@ The objective of this project is to set up and manage a cloud-based Active Direc
 
 5. You will also be looking up resource groups in the search bar.
 
-<img width="2293" height="1262" alt="image" src="https://github.com/user-attachments/assets/86c419d5-b4dd-4fe6-87bf-622412ac2ab8" />
-
+<img width="1152" height="1152" alt="image" src="https://github.com/user-attachments/assets/941110a1-9908-4cb9-b282-e8110b12cf48" />
 ## ✅ Outcomes
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
