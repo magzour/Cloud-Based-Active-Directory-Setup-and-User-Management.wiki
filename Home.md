@@ -56,5 +56,29 @@ The objective of this project is to set up and manage a cloud-based Active Direc
 
 <img width="1152" height="1152" alt="cirutal network" src="https://github.com/user-attachments/assets/8e1ffa62-3ce5-4ba4-9504-c8f174282e62" />
 
+
+9. Create Two Windows Server Virtual Machines
+        - The first one that we create will be our Domain Controller which is where we will hose our Active Directory Domain services, DNS and as servers.
+
+          - Search for Virtual Machines and select create
+          - Configure the first VM as follows
+                  - Resource Group: AD-Lab
+                  - VM Name: DC-01
+                  -Region: Same as your previous steps (US-West2)
+                  - OS: Windows Server 2022 Datacenter x64 Gen2
+                  - Size: DC1s_v3 (Minimum 4gb of ram)
+          - Username and Password configuration is up to you
+<img width="893" height="920" alt="image" src="https://github.com/user-attachments/assets/187d0b68-9735-49b8-bdfe-cab176634449" />
+
+          - Allow Selected Ports (3389)
+          - Go to the networking tab
+                 - Virtual Network: AD-Vnet
+                 - Subnet: Default
+                 - Public IP: Default
+<img width="1253" height="926" alt="image" src="https://github.com/user-attachments/assets/107cd8c8-dd10-4894-b9ee-18c83d9d5712" />
+
+
+          -
+
 ## ✅ Outcomes
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
