@@ -77,6 +77,25 @@ The objective of this project is to set up and manage a cloud-based Active Direc
                  - Public IP: Default
 <img width="1253" height="926" alt="image" src="https://github.com/user-attachments/assets/107cd8c8-dd10-4894-b9ee-18c83d9d5712" />
 
+10. Creating a domain joing VM which will be used to test that our Group Policies and user account mangement is working.
+
+THE CLIENT MACHINE MUST BE ON THE SAME VIRTUAL NETWORK
+
+        - Search for Virtual Machine
+        - Create
+             - OS: Windows 11 ( You can choose Windows 10 or Windows server 22 as well)
+             - Size: F1ads_v7 (Minimum 4gb)
+             - VM Name: Client-01
+             - Region: Same as the previous machine (US-West2)
+
+<img width="1050" height="829" alt="image" src="https://github.com/user-attachments/assets/560e9992-aad6-4830-9214-615bf94ab6e7" />
+
+             - Virtual Network: AD-VNet
+             - Subnet: Default
+             - Inbound ports: 3389
+<img width="1104" height="937" alt="image" src="https://github.com/user-attachments/assets/c109528e-ea96-4b3f-9308-c30c4ecd4fb7" />
+
+
 
           -
 
