@@ -207,6 +207,81 @@ Note: The installation might take a few minutes.
 <img width="1133" height="832" alt="image" src="https://github.com/user-attachments/assets/7207b58f-72f4-4e82-8c6d-83e19e263c8c" />
 
 
+**Step 3: Join Client VM to the Domain**
+
+1. Log in to VM2 (Client machine).
+
+
+* Do the same with VM1 and download the RDP.
+
+
+* Open RDP to **CLIENT01** using the credentials set during VM creation.
+
+
+* Ensure CLIENT01’s **DNS Server** is set to DC01’s private IP:
+
+
+
+
+
+
+
+* Open **Settings** → **Network & Internet** → **Ethernet** → **Change adapter options** → **Right-click your adapter** → **Properties** → **IPv4** → **Properties** → **Preferred DNS**
+
+<img width="1714" height="1267" alt="image" src="https://github.com/user-attachments/assets/b3f71311-9794-4993-8502-d069c1b1e9c1" />
+
+
+2. Open **System Properties**:
+
+
+* Right-click **This PC** → **Properties** → **Advanced system settings** → **Computer Name tab** → **Change...**
+
+<img width="1152" height="1152" alt="image" src="https://github.com/user-attachments/assets/023017ea-0378-4a0c-b1a8-4a4c07cdd76c" />
+
+
+
+* Select **Domain**
+
+* Enter the domain: `corp.local`
+
+<img width="889" height="801" alt="image" src="https://github.com/user-attachments/assets/6bdeb4e7-8e40-4236-a38a-a998e8f292f2" />
+
+
+* Click **OK**.
+
+
+
+
+* Enter **Domain Admin credentials** (adminuser) from DC01.
+
+
+
+* A pop-up will ask for credentials → type the **Domain Admin username and password** from VM1 (DC01)
+
+<img width="939" height="829" alt="image" src="https://github.com/user-attachments/assets/00eb7ce8-a42a-4829-b9a1-9db778d35c5f" />
+
+* If succesful you will have the following pop up
+
+<img width="930" height="822" alt="image" src="https://github.com/user-attachments/assets/7ef11730-5ec4-4684-b374-4c177ed82ce3" />
+
+*Restart Client-01
+
+*Once the client machine has been restarted you login using the domain credentials.
+                  -Username: corp\azureuser
+                  -Password: (The same one from DC-01 Creation)
+
+<img width="672" height="829" alt="image" src="https://github.com/user-attachments/assets/2b6731eb-4ecf-47ec-8442-d565c5a9ea94" />
+
+*Open up CMD to verify the account and domain join
+       - Type: Whoami
+       - Output: corp\adminuser
+
+<img width="1536" height="649" alt="image" src="https://github.com/user-attachments/assets/d43c13f1-cf75-459b-9c5a-c41cefcb184c" />
+
+
+
+
+
 **
 ## ✅ Outcomes
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
