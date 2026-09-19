@@ -280,6 +280,120 @@ Note: The installation might take a few minutes.
 
 
 
+**Step 4: Create Users and Organizational Units (OUs)**
+
+1. On VM1 ( DC01), open **Active Directory Users and Computers**.
+
+
+* **Server Manager** → **Tools** → **Active Directory Users and Computers (ADUC)**.
+
+
+
+
+2. Right-click your domain → New → **Organizational Unit**
+
+<img width="1055" height="962" alt="image" src="https://github.com/user-attachments/assets/aa49db60-e26b-49f6-926f-cf20ea52b5a8" />
+
+
+* **Example:** `TestUsers`
+
+<img width="1128" height="1317" alt="image" src="https://github.com/user-attachments/assets/1595dd52-9609-46e7-8742-edb4af55e3c9" />
+
+
+
+
+3. Right-click **Avengers OU** → **New** → **User**.
+
+<img width="993" height="933" alt="image" src="https://github.com/user-attachments/assets/1e2fd7f8-ab15-4de8-b093-abca47053296" />
+
+
+Inside the OU, create users:
+
+
+* Peter
+
+
+* First name: Peter→ Last name: Parker → User logon name: Peter→ Next
+
+
+* Set password → uncheck require password change at next login → Next → Finish
+
+<img width="772" height="711" alt="image" src="https://github.com/user-attachments/assets/9a734782-fe7b-47d6-a5e8-070a3554ba69" />
+
+
+* Repeat for **Bruce Banner** and **Tony Stark**.
+
+
+
+
+* Bruce Banner
+
+
+* Tony Stark
+
+
+<img width="962" height="778" alt="image" src="https://github.com/user-attachments/assets/14afa53d-6865-4ddb-885e-53fe5ed6c0f4" />
+
+
+
+
+Ensure all users are **added to the Domain Users group** (default).
+   - Do this by right clicking on the user and selecting properties ---> Member of tabs
+
+<img width="994" height="1060" alt="image" src="https://github.com/user-attachments/assets/3dc74ee5-ce17-4b21-b0a3-8c497979af84" />
+
+Once confirmed that they are in the correct domain we will be adding them to the "Remote Desktop Users Group" in the same tab
+
+<img width="1145" height="1142" alt="image" src="https://github.com/user-attachments/assets/830f59e6-ed84-4c5c-aa41-b8efd5474d80" />
+
+2. On **CLIENT01** (the machine you’re RDPing *into*):
+
+
+* Log in using an **Administrator** account (azureuser)
+
+
+* **Example:** `corp\azureuser`
+
+<img width="684" height="832" alt="image" src="https://github.com/user-attachments/assets/d26af17f-3d57-4bf7-b2fc-73bb98d4fd10" />
+
+
+
+
+* Open **System Properties**
+
+* **Press Win + R**
+
+* **Type:** `sysdm.cpl`
+
+* Press Enter
+
+<img width="958" height="884" alt="image" src="https://github.com/user-attachments/assets/253493f5-e656-401b-8396-54ef545b875d" />
+
+
+
+
+* Go to the **Remote** tab
+
+
+* Click **Select Users...**
+
+* Click **Add**
+
+* Enter: `corp\peter`
+
+* Click **Check Names** → OK → OK
+
+<img width="953" height="858" alt="image" src="https://github.com/user-attachments/assets/b1816974-a5b8-4bea-ab0a-a947070a023c" />
+
+
+
+
+
+
+
+This adds Peter to the **Remote Desktop Users** local group.
+
+<img width="901" height="818" alt="image" src="https://github.com/user-attachments/assets/8fc79f27-ed0d-4208-af88-9a432e17fbfc" />
 
 
 **
