@@ -96,8 +96,117 @@ THE CLIENT MACHINE MUST BE ON THE SAME VIRTUAL NETWORK
 <img width="1104" height="937" alt="image" src="https://github.com/user-attachments/assets/c109528e-ea96-4b3f-9308-c30c4ecd4fb7" />
 
 
+11. Configure the Domain Controller
+            - Log in to VM1 (DC-01) via RDP
+                    - Search Virtual machines
+                    - Select DC-01 ---> Connect
 
-          -
+<img width="2282" height="1254" alt="image" src="https://github.com/user-attachments/assets/31e6ec4a-fee6-4268-84a5-6164e00c4d40" />
 
+                        - Download the RDP and open it
+
+<img width="1388" height="1152" alt="image" src="https://github.com/user-attachments/assets/49b61b51-4618-4271-9335-937ed0987abc" />
+
+***IF YOU ARE NOT ABLE TO OPEN THE RDP FILE DUE TO SMART APP PLEASE FOLLOW THESE INSTRUCTIONS
+   - RIGHT CLICK ON THE RDP FILES AND SELECT PROPERTIES
+   - AT THE BOTTOM OF THE GENERAL TAB SELECT UNBLOCK
+<img width="626" height="758" alt="image" src="https://github.com/user-attachments/assets/2bac8cf5-0c71-4645-a33c-824ff49dbfdb" />  ***
+
+                    - Once  you are able to open the RDP file you will sign in using the user name and password that you decided when creating the VM
+
+<img width="688" height="612" alt="image" src="https://github.com/user-attachments/assets/975c65f6-b2f9-4602-b105-9f452689f653" />
+
+                  - Select yes when prompted
+                  - A new window will pop up if you were successful in logging in
+<img width="1073" height="1150" alt="image" src="https://github.com/user-attachments/assets/13df3913-4a28-4789-81d6-9e45523436fe" />
+
+12. Configure the Domain controller continued..
+
+             - Server Manager should open up automatically if it does not, you will search using the windows key
+
+<img width="983" height="1073" alt="image" src="https://github.com/user-attachments/assets/cda078a0-3545-40dc-8b3c-d1a2bcb7dc13" />
+
+             - Once opened select add roles and features
+<img width="1152" height="1152" alt="image" src="https://github.com/user-attachments/assets/b69af35c-4958-4083-8272-88eab8d6bb48" />
+
+            * **Installation Type:** Select **Role-based or feature-based installation** → Next.
+
+
+* **Server Selection:** Select **DC01** → Next.
+
+
+* **Server Roles:** Check **Active Directory Domain Services** → a pop-up will ask to add features → click **Add Features** → Next.
+**Features:** Leave default → Next.
+
+<img width="1028" height="724" alt="image" src="https://github.com/user-attachments/assets/9a276093-2526-4d58-8f2c-3c424efa8848" />
+
+
+
+* **AD DS:** Read description → Next.
+
+
+* **Confirmation:** Check “Restart the destination server automatically if required” → click **Install**.
+
+<img width="1110" height="1151" alt="image" src="https://github.com/user-attachments/assets/cdff0978-cef2-4ca1-abee-7f1828a27221" />
+
+
+
+
+Note: The installation might take a few minutes.
+
+<img width="1123" height="980" alt="image" src="https://github.com/user-attachments/assets/f93996b7-9e29-4c7f-9425-e25a24403bfc" />
+
+* **Click on the notification flag and select promote this erver to a domain controller
+<img width="1152" height="1181" alt="image" src="https://github.com/user-attachments/assets/85b36e85-a67a-4af1-a5f4-fcfb375cca85" />
+
+* **Deployment Configuration:**
+
+* Choose **Add a new forest** → **Root domain name:** `corp.local` → Next.
+
+
+
+
+* **Domain Controller Options:**
+
+* Forest and Domain Functional Levels: **Default (Windows Server 2022)**.
+
+
+* Check **DNS Server** → Next.
+
+
+* Set **DSRM password** (Directory Services Restore Mode). Remember this password; it's used for recovery → Next.
+
+
+
+
+* **Additional Options:** Leave default → Next.
+
+
+* **Paths:** Leave default (C:\Windows\NTDS, etc.) → Next.
+
+
+* **Review Options:** Confirm → Next.
+
+
+* Click **Install** → The server will automatically reboot after promotion.
+
+
+* After reboot, DC01 is now the Domain Controller for the new forest `corp.local`.
+
+
+
+**Note:** During the domain setup, a domain administrator account named "adminuser" is created. This account has Domain Admin privileges and is used throughout the lab for administrative tasks.
+
+* You will have to open the RDP file again and login. Once you are logged in select tools ---> Active Directory Users and computers.
+      - You should see the following corp.local
+           
+<img width="1159" height="1046" alt="image" src="https://github.com/user-attachments/assets/ad518476-6c91-4e41-8f2d-6204d58529f3" />
+ 
+      - Select tools from the top bar again and select DNS to make sure that your zones were created as needed.
+
+<img width="1133" height="832" alt="image" src="https://github.com/user-attachments/assets/7207b58f-72f4-4e82-8c6d-83e19e263c8c" />
+
+
+**
 ## ✅ Outcomes
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
