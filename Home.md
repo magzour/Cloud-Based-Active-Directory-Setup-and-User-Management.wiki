@@ -30,5 +30,31 @@ The objective of this project is to set up and manage a cloud-based Active Direc
 5. You will also be looking up resource groups in the search bar.
 
 <img width="1152" height="1152" alt="image" src="https://github.com/user-attachments/assets/941110a1-9908-4cb9-b282-e8110b12cf48" />
+
+
+
+6. Select Create
+    - Subscription: Free Trial
+    - Resource Group Name: AD-Lab
+    - Region: Your nearest region (US-West 2)
+
+<img width="1152" height="1158" alt="resource group" src="https://github.com/user-attachments/assets/43e3c00d-b3db-4ef7-89bf-cbd00e3c9a1c" />
+
+
+7. Click review + create
+
+
+8. Create a Virtual Network
+     - Search for Virtual Network
+     - Select Create
+     - Configure the Vnet as follows
+            - Resource Group: AD-Lab
+            - Name: AD-VNet
+            - Region: Same as your resource group from before
+     * Leave Address space and subnet as deault
+     - Select Review + Create
+
+<img width="1152" height="1152" alt="cirutal network" src="https://github.com/user-attachments/assets/8e1ffa62-3ce5-4ba4-9504-c8f174282e62" />
+
 ## ✅ Outcomes
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
