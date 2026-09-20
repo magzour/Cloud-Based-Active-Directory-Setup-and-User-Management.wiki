@@ -396,6 +396,127 @@ This adds Peter to the **Remote Desktop Users** local group.
 <img width="901" height="818" alt="image" src="https://github.com/user-attachments/assets/8fc79f27-ed0d-4208-af88-9a432e17fbfc" />
 
 
+We will now login to the client vm using corp\peter when prompted.
+
+<img width="676" height="865" alt="image" src="https://github.com/user-attachments/assets/fab409e9-f43b-46cf-a7ec-03fb22fe259b" />
+
+
+Once you have logged in we will opening cmd and using the whoami command to confirm the user and domain
+
+<img width="1742" height="929" alt="image" src="https://github.com/user-attachments/assets/c87d5346-a6e0-429b-91d2-92f3f124ba07" />
+
+We will also be ocnfirming thast we are on the same network as the DC-01 by opening up file explorere and typing \\DC-01
+               * Note: You may have a blank window if there is nothing to be shared.
 **
-## ✅ Outcomes
+<img width="1678" height="932" alt="image" src="https://github.com/user-attachments/assets/b482dd87-ef90-4133-abaf-2a100c3a28cc" />
+
+
+Another way to confirm that both machines are network connectes is by pinging the DC-01 Private IP address.
+
+<img width="1728" height="920" alt="image" src="https://github.com/user-attachments/assets/aba6de4f-828d-4ff1-b495-3dc2645f5da9" />
+
+
+We will now be reviewing security logs via the DC-01 machine.
+           - Connectg to DC-01 and search for event viewer --> Select Windows logs on the left side ---> select security on the left side
+
+This event viewer contains a log of authentication events, account managemet and policy changes.
+
+If we are looking for a specific event such as a successful login or failed login we can filter the event view by their event ID. You can find a list of event id online. 
+
+    -EVENT ID LIST: https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/default.aspx
+
+   ** NOTE: NOT ALL EVENT ID will be on the website provided since some event id are application dependent
+
+<img width="1529" height="1152" alt="image" src="https://github.com/user-attachments/assets/0743e5b8-98b0-4b86-a05c-c728a57286a5" />
+
+To filer the current log you will select "Filter Current log" on the right side and enter the event ID that you are looking for.
+
+<img width="1000" height="596" alt="image" src="https://github.com/user-attachments/assets/de04f2a7-5d3e-4136-b61b-4e5dde7d3aa6" />
+
+---
+
+*   **Authentication Events**
+
+| Event ID | Description | SOC Relevance |
+| :--- | :--- | :--- |
+| 4624 | Successful logon | Confirms valid user authentication |
+| 4625 | Failed logon | Detects brute-force or password guessing |
+| 4648 | Logon using explicit credentials | Indicates lateral movement attempts |
+
+<br>
+
+*   **Account Management Events**
+
+| Event ID | Description | SOC Relevance |
+| :--- | :--- | :--- |
+| 4720 | User account created | Tracks user provisioning |
+| 4722 | User account enabled | Detects reactivated accounts |
+| 4723 / 4724 | Password change/reset | Monitors credential changes |
+| 4725 | User account disabled | Tracks access revocation |
+| 4726 | User account deleted | Identifies account removal |
+
+<br>
+
+*   **Domain & Group Changes**
+
+| Event ID | Description | SOC Relevance |
+| :--- | :--- | :--- |
+| 4732 | User added to a security group | Privilege escalation monitoring |
+| 4733 | User removed from a security group | Access change tracking |
+| 4735 | Security group modified | Detects group tampering |
+
+<br>
+
+**Important Note: Event ID Variations**
+
+Some Windows Security Event IDs may vary depending on:
+
+* Windows Server version (e.g., 2016, 2019, 2022)
+* Client OS version (Windows 10 vs Windows 11)
+* Domain Functional Level
+
+
+* Audit Policy configuration (Advanced Audit Policy settings)
+* Whether the event occurred on the **Domain Controller** or the **client machine**
+
+For example:
+
+* Authentication events (e.g., **4624 / 4625**) may appear on both the **client** and **DC**, but with different **Logon Types**.
+* Group membership changes (e.g., **4732**) may be logged on the **Domain Controller** even if the action was initiated from a client.
+* Password-related events may display as 4723 or 4724, depending on whether the change was initiated by the user or the administrator.
+
+<br>
+
+3. Correlate Events With Lab Actions
+
+Map **events** to actions performed earlier:
+
+| Lab Action | Expected Event |
+| :--- | :--- |
+| Password reset | 4724 |
+| Account logs in | 4624 |
+| Scheduled Task was Updated | 4702 |
+| Special privileges assigned to the new logon. | 4672 |
+| Group Membership Information | 4627 |
+| A new process has been created | 4688 |
+
+<br>
+
+**Note:** Some events may not appear unless the corresponding action is performed. These examples illustrate what SOC analysts commonly monitor in enterprise environments.
+
+<br>
+
+**Correlation Tip:**
+
+If an expected Event ID is not found, verify:
+
+* The action was performed successfully
+* You are reviewing logs on the correct system (DC01 vs CLIENT01)
+
+To save your current view so that it can be exported you will right click on security on the left side and save current view as
+
+<img width="1576" height="971" alt="image" src="https://github.com/user-attachments/assets/c7f704c9-7982-4efb-85a2-ef95b40623e9" />
+
+The reason that we save the filter log is so that it can be imported into a SIEM, Splunk for analysis
+
 *(Tip: Add a brief sentence on how this environment mimics a real-world enterprise setup for managing user accounts and access controls).*
